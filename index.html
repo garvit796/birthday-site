@@ -1,0 +1,335 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Hazaaaa 🎂</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+    animation:fade .7s ease;
+}
+
+.active{
+    display:flex;
+}
+
+.card{
+    background:rgba(255,255,255,.95);
+    padding:40px;
+    border-radius:25px;
+    max-width:700px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+h1{
+    color:#ff4d6d;
+    margin-bottom:15px;
+}
+
+p{
+    color:#444;
+    line-height:1.7;
+    font-size:1.1rem;
+}
+
+button{
+    margin-top:25px;
+    padding:12px 28px;
+    border:none;
+    border-radius:50px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    font-size:1rem;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+ul{
+    text-align:left;
+    margin-top:20px;
+    line-height:2;
+    color:#444;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.float{
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+#confetti{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- Slide 1 -->
+<div class="slide active">
+<div class="card float">
+<h1>🎂 Welcome Hazaaaa 🎂</h1>
+<p>
+Before entering, please confirm that you are only turning 26
+and not secretly 46.
+</p>
+
+<button onclick="nextSlide()">Enter</button>
+</div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+<div class="card">
+<h1>🔍 System Scan</h1>
+
+<p>
+Scanning birthday person...
+</p>
+
+<p style="margin-top:15px">
+Name: Hazaaaa<br>
+Age: 26<br>
+Aura: Nonchalant<br>
+Patience: Infinite<br>
+</p>
+
+<button onclick="nextSlide()">Continue</button>
+</div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+<div class="card">
+<h1>🏆 Survival Report</h1>
+
+<ul>
+<li>✅ My random messages</li>
+<li>✅ My annoying behavior</li>
+<li>✅ My terrible ideas</li>
+<li>✅ Hours of VC</li>
+<li>✅ Me being dumb</li>
+<li>✅ Me being dumb again</li>
+<li>✅ Me asking unnecessary questions</li>
+<li>✅ Me somehow surviving adulthood</li>
+</ul>
+
+<button onclick="nextSlide()">Continue</button>
+</div>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+<div class="card">
+<h1>🎖 Achievement Unlocked</h1>
+
+<p>
+PATIENCE LEVEL:
+</p>
+
+<h1 style="margin-top:15px">
+🌟 LEGENDARY 🌟
+</h1>
+
+<p>
+For successfully tolerating me.
+</p>
+
+<button onclick="nextSlide()">Continue</button>
+</div>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide">
+<div class="card">
+<h1>🧪 Scientific Discovery</h1>
+
+<p>
+Scientists studied Hazaaaa for years.
+</p>
+
+<p style="margin-top:15px">
+When she says:
+<br><br>
+"I'm fine."
+<br><br>
+Nobody knows what she actually means.
+Not scientists.
+Not the FBI.
+Not even Hazaaaa.
+</p>
+
+<button onclick="nextSlide()">Continue</button>
+</div>
+</div>
+
+<!-- Slide 6 -->
+<div class="slide">
+<div class="card">
+<h1>💌 Serious Mode Activated</h1>
+
+<p>
+Okay, jokes aside.
+
+Thank you for all the conversations,
+the laughs, the random moments,
+and for being someone I genuinely enjoy talking to.
+
+You somehow manage to make ordinary days
+way more fun than they should be.
+
+And despite all my nonsense,
+you've stuck around.
+
+Which means a lot.
+</p>
+
+<button onclick="nextSlide()">One Last Thing...</button>
+</div>
+</div>
+
+<!-- Final Slide -->
+<div class="slide">
+<div class="card float">
+<h1>🎉 HAPPY 26TH BIRTHDAY HAZAAAA 🎉</h1>
+
+<p>
+I hope this year brings you happiness,
+success, good health,
+great memories,
+and lots of reasons to smile.
+<br><br>
+May your WiFi stay strong.
+<br>
+May your snacks never run out.
+<br>
+May your sleep schedule recover.
+<br>
+And may your patience continue
+to survive me.
+<br><br>
+❤️
+<br><br>
+From,
+<br>
+Your Favorite Annoyance
+</p>
+
+<button onclick="celebrate()">
+🎊 Click For Birthday Magic 🎊
+</button>
+</div>
+</div>
+
+<script>
+let current=0;
+const slides=document.querySelectorAll('.slide');
+
+function nextSlide(){
+slides[current].classList.remove('active');
+current++;
+slides[current].classList.add('active');
+}
+
+function celebrate(){
+alert("🎂 HAPPY BIRTHDAY HAZAAAAAA 🎂");
+
+startConfetti();
+}
+
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let pieces=[];
+
+function startConfetti(){
+
+for(let i=0;i<200;i++){
+pieces.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height-canvas.height,
+r:Math.random()*8+2,
+d:Math.random()*200
+});
+}
+
+animateConfetti();
+}
+
+function animateConfetti(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+for(let i=0;i<pieces.length;i++){
+
+let p=pieces[i];
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+ctx.fill();
+
+p.y+=3;
+
+if(p.y>canvas.height){
+p.y=-10;
+}
+}
+
+requestAnimationFrame(animateConfetti);
+}
+</script>
+
+</body>
+</html>
+```
